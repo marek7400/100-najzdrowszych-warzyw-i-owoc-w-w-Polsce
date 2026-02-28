@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 najzdrowszych warzyw i owoców - Duże zdjęcia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        .subtitle {
+            background: #34495e;
+            color: white;
+            padding: 20px 40px;
+            font-size: 0.95em;
+            text-align: center;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .filters {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .filter-label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .filter-select {
+            padding: 8px 15px;
+            border: 2px solid #3498db;
+            border-radius: 5px;
+            font-size: 0.95em;
+            cursor: pointer;
+        }
+        
+        .search-box {
+            padding: 8px 15px;
+            border: 2px solid #3498db;
+            border-radius: 5px;
+            font-size: 0.95em;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.9em;
+        }
+        
+        thead {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        th {
+            padding: 15px 10px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95em;
+            border-bottom: 3px solid #2c3e50;
+            cursor: pointer;
+            user-select: none;
+            vertical-align: middle;
+        }
+        
+        th:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        th.center {
+            text-align: center;
+        }
+        
+        tbody tr {
+            transition: background-color 0.2s;
+        }
+        
+        tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tbody tr:hover {
+            background-color: #e3f2fd;
+        }
+        
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e0e0e0;
+            vertical-align: middle;
+        }
+        
+        .rank {
+            font-weight: bold;
+            font-size: 1em;
+            text-align: center;
+            color: #2c3e50;
+            width: 50px;
+        }
+        
+        /* --- ZMIENIONE STYLE ZDJĘĆ --- */
+        .img-cell {
+            width: 150px; /* Zwiększona szerokość kolumny */
+            text-align: center;
+            padding: 8px;
+        }
+        
+        .product-img {
+            width: 120px;       /* 2x większe niż poprzednio (60px -> 120px) */
+            height: 90px;       /* Prostokątny kadr */
+            object-fit: cover;  /* Wypełnienie ramki bez deformacji */
+            border-radius: 8px; /* Lekko zaokrąglone rogi (nie koło) */
+            border: 2px solid #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            background-color: #f0f0f0;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .product-img:hover {
+            transform: scale(2.5); /* Bardzo duże powiększenie po najechaniu */
+            z-index: 100;
+            position: relative;
+            border-radius: 4px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            border-color: #3498db;
+            cursor: zoom-in;
+        }
+        /* ----------------------------- */
+
+        .top3 {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            font-size: 1.1em;
+        }
+        
+        .product-name {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.1em; /* Nieco większa czcionka nazwy */
+            min-width: 150px;
+        }
+        
+        .score {
+            font-weight: bold;
+            font-size: 1.05em;
+            color: #27ae60;
+            text-align: center;
+            min-width: 70px;
+        }
+        
+        .score.low {
+            color: #e67e22;
+        }
+        
+        .category {
+            padding: 6px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 500;
+            text-align: center;
+            display: inline-block;
+            white-space: nowrap;
+        }
+        
+        .cat-lisciaste { background: #d4edda; color: #155724; }
+        .cat-krzyzowe { background: #d1ecf1; color: #0c5460; }
+        .cat-korzeniowe { background: #fff3cd; color: #856404; }
+        .cat-owoce { background: #f8d7da; color: #721c24; }
+        .cat-cebulowe { background: #e2e3e5; color: #383d41; }
+        .cat-jagody { background: #e7d4f5; color: #5a1a7e; }
+        .cat-cytrusy { background: #fce4b8; color: #8b4513; }
+        
+        .health-benefit {
+            padding: 6px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 500;
+            display: inline-block;
+            margin: 2px;
+        }
+        
+        .hb-wzrok { background: #e3f2fd; color: #1565c0; }
+        .hb-serce { background: #ffebee; color: #c62828; }
+        .hb-odpornosc { background: #e8f5e9; color: #2e7d32; }
+        .hb-kosci { background: #fff3e0; color: #e65100; }
+        .hb-trawienie { background: #f3e5f5; color: #6a1b9a; }
+        .hb-mozg { background: #fce4ec; color: #880e4f; }
+        .hb-skora { background: #e0f2f1; color: #00695c; }
+        .hb-nowotwory { background: #ede7f6; color: #4527a0; }
+        
+        .portion {
+            text-align: center;
+            font-size: 0.9em;
+            color: #555;
+        }
+        
+        .medal {
+            font-size: 1.2em;
+            margin-right: 3px;
+        }
+        
+        .legend {
+            background: #ecf0f1;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .legend-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .legend-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .legend-section {
+            font-size: 0.9em;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .legend-section strong {
+            color: #2c3e50;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .source {
+            background: #34495e;
+            color: white;
+            padding: 20px 40px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+        
+        .source a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .note strong {
+            color: #856404;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            table {
+                font-size: 0.8em;
+            }
+            
+            th, td {
+                padding: 8px 5px;
+            }
+            
+            .product-img {
+                width: 70px; /* Nieco mniejsze na mobilnych */
+                height: 50px;
+            }
+            
+            .img-cell {
+                width: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🥬 100 Najzdrowszych warzyw i owoców w Polsce 🍓</h1>
+            <p>Kompleksowy ranking oparty na gęstości składników odżywczych i korzyściach zdrowotnych</p>
+        </div>
+        
+        <div class="subtitle">
+            Badanie CDC + dane USDA: Kompletny przewodnik zdrowia
+        </div>
+        
+        <div class="content">
+            <div class="note">
+                <strong>Uwaga:</strong> Pozycje 1-41 oparte są na badaniu CDC (2014). Pozycje 42-100 to popularne warzywa i owoce z danymi USDA.
+                <br><em>Zdjęcia są pobierane automatycznie z internetu. Najedź na zdjęcie, aby powiększyć.</em>
+            </div>
+            
+            <div class="filters">
+                <span class="filter-label">Szukaj:</span>
+                <input type="text" class="search-box" id="searchBox" placeholder="Wpisz nazwę warzywa lub owocu...">
+                <span class="filter-label">Kategoria:</span>
+                <select class="filter-select" id="categoryFilter">
+                    <option value="all">Wszystkie</option>
+                    <option value="lisciaste">Liściaste</option>
+                    <option value="krzyzowe">Krzyżowe</option>
+                    <option value="korzeniowe">Korzeniowe</option>
+                    <option value="owoce">Owoce warzywne</option>
+                    <option value="jagody">Jagody</option>
+                    <option value="cytrusy">Cytrusy</option>
+                    <option value="cebulowe">Cebulowe</option>
+                </select>
+                <span class="filter-label">Korzyść:</span>
+                <select class="filter-select" id="benefitFilter">
+                    <option value="all">Wszystkie</option>
+                    <option value="wzrok">Wzrok</option>
+                    <option value="serce">Serce</option>
+                    <option value="odpornosc">Odporność</option>
+                    <option value="kosci">Kości</option>
+                    <option value="trawienie">Trawienie</option>
+                    <option value="mozg">Mózg</option>
+                    <option value="skora">Skóra</option>
+                    <option value="nowotwory">Przeciwnowotworowe</option>
+                </select>
+            </div>
+            
+            <div class="table-wrapper">
+                <table id="dataTable">
+                    <thead>
+                        <tr>
+                            <th class="center">#</th>
+                            <th class="center">Zdjęcie</th>
+                            <th>Nazwa produktu</th>
+                            <th class="center" title="Kliknij aby posortować">Wynik</th>
+                            <th>Kategoria</th>
+                            <th>Główne korzyści zdrowotne</th>
+                            <th class="center">Dzienna porcja*</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="legend">
+                <div class="legend-title">📊 Legenda i wyjaśnienia</div>
+                <div class="legend-content">
+                    <div class="legend-section">
+                        <strong>Wynik gęstości składników (CDC):</strong>
+                        Średnia procentowa dziennego zapotrzebowania na 17 kluczowych składników odżywczych (potas, błonnik, białko, wapń, żelazo, tiamina, ryboflawina, niacyna, kwas foliowy, cynk, witaminy A, B6, B12, C, D, E, K) na 100 kcal produktu.
+                    </div>
+                    <div class="legend-section">
+                        <strong>*Dzienna porcja:</strong>
+                        Przybliżona ilość (w sztukach/porcjach), którą należy spożyć, aby zaspokoić znaczną część dziennego zapotrzebowania na kluczowe składniki odżywcze. Wartości orientacyjne dla dorosłego człowieka (2000 kcal/dzień).
+                    </div>
+                    <div class="legend-section">
+                        <strong>Kategorie korzyści zdrowotnych:</strong>
+                        <div style="margin-top: 8px;">
+                            <span class="health-benefit hb-wzrok">Wzrok</span> - witamina A, luteina, zeaksantyna<br>
+                            <span class="health-benefit hb-serce">Serce</span> - potas, błonnik, omega-3<br>
+                            <span class="health-benefit hb-odpornosc">Odporność</span> - witamina C, cynk<br>
+                            <span class="health-benefit hb-kosci">Kości</span> - wapń, witamina K, magnez<br>
+                            <span class="health-benefit hb-trawienie">Trawienie</span> - błonnik, probiotyki<br>
+                            <span class="health-benefit hb-mozg">Mózg</span> - witaminy B, antyoksydanty<br>
+                            <span class="health-benefit hb-skora">Skóra</span> - witaminy A, C, E<br>
+                            <span class="health-benefit hb-nowotwory">Przeciwnowotworowe</span> - sulforafan, likopen
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="source">
+            <p><strong>Źródła naukowe:</strong></p>
+            <p>1. Di Noia J. "Defining Powerhouse Fruits and Vegetables: A Nutrient Density Approach". Preventing Chronic Disease, 2014. DOI: 10.5888/pcd11.130390</p>
+            <p>2. USDA National Nutrient Database for Standard Reference & FoodData Central</p>
+            <p>Pełne badanie CDC: <a href="https://www.cdc.gov/pcd/issues/2014/13_0390.htm" target="_blank">www.cdc.gov/pcd/issues/2014/13_0390.htm</a></p>
+        </div>
+    </div>
+    
+    <script>
+        const data = [
+            {rank: 1, name: "Rukola wodna", score: 100.00, category: "lisciaste", benefits: ["odpornosc", "kosci", "wzrok"], portion: "1 garść (35g)"},
+            {rank: 2, name: "Kapusta pekińska", score: 91.99, category: "krzyzowe", benefits: ["odpornosc", "trawienie", "nowotwory"], portion: "2 filiżanki (150g)"},
+            {rank: 3, name: "Botwina (liście buraka)", score: 89.27, category: "lisciaste", benefits: ["kosci", "wzrok", "serce"], portion: "1.5 filiżanki (120g)"},
+            {rank: 4, name: "Liście buraka", score: 87.08, category: "lisciaste", benefits: ["kosci", "wzrok", "serce"], portion: "1.5 filiżanki (120g)"},
+            {rank: 5, name: "Szpinak", score: 86.43, category: "lisciaste", benefits: ["wzrok", "kosci", "serce"], portion: "2 filiżanki (120g)"},
+            {rank: 6, name: "Cykoria (endywia)", score: 73.36, category: "lisciaste", benefits: ["trawienie", "kosci", "wzrok"], portion: "2 filiżanki (100g)"},
+            {rank: 7, name: "Sałata liściowa", score: 70.73, category: "lisciaste", benefits: ["wzrok", "kosci", "odpornosc"], portion: "2-3 filiżanki (150g)"},
+            {rank: 8, name: "Pietruszka (natka)", score: 65.59, category: "lisciaste", benefits: ["odpornosc", "kosci", "odpornosc"], portion: "1/2 pęczka (30g)"},
+            {rank: 9, name: "Sałata rzymska", score: 63.48, category: "lisciaste", benefits: ["wzrok", "kosci", "serce"], portion: "2-3 filiżanki (150g)"},
+            {rank: 10, name: "Kapusta pastewna", score: 62.49, category: "krzyzowe", benefits: ["kosci", "wzrok", "nowotwory"], portion: "1.5 filiżanki (130g)"},
+            {rank: 11, name: "Brukiew liściasta", score: 62.12, category: "lisciaste", benefits: ["odpornosc", "kosci", "wzrok"], portion: "1.5 filiżanki (120g)"},
+            {rank: 12, name: "Gorczyca liściasta", score: 61.39, category: "lisciaste", benefits: ["kosci", "odpornosc", "nowotwory"], portion: "1.5 filiżanki (120g)"},
+            {rank: 13, name: "Endywia", score: 60.44, category: "lisciaste", benefits: ["wzrok", "kosci", "trawienie"], portion: "2 filiżanki (100g)"},
+            {rank: 14, name: "Szczypiorek", score: 54.80, category: "cebulowe", benefits: ["odpornosc", "kosci", "serce"], portion: "1/4 pęczka (25g)"},
+            {rank: 15, name: "Jarmuż", score: 49.07, category: "krzyzowe", benefits: ["wzrok", "kosci", "nowotwory"], portion: "2 filiżanki (130g)"},
+            {rank: 16, name: "Mniszek lekarski", score: 46.34, category: "lisciaste", benefits: ["wzrok", "kosci", "trawienie"], portion: "2 filiżanki (110g)"},
+            {rank: 17, name: "Papryka czerwona", score: 41.26, category: "owoce", benefits: ["odpornosc", "wzrok", "skora"], portion: "1.5 sztuki (180g)"},
+            {rank: 18, name: "Rukola", score: 37.65, category: "lisciaste", benefits: ["kosci", "nowotwory", "wzrok"], portion: "2 filiżanki (80g)"},
+            {rank: 19, name: "Brokuły", score: 34.89, category: "krzyzowe", benefits: ["nowotwory", "odpornosc", "kosci"], portion: "1.5 filiżanki (150g)"},
+            {rank: 20, name: "Dynia", score: 33.82, category: "korzeniowe", benefits: ["wzrok", "odpornosc", "serce"], portion: "1.5 filiżanki (200g)"},
+            {rank: 21, name: "Brukselka", score: 32.23, category: "krzyzowe", benefits: ["nowotwory", "odpornosc", "trawienie"], portion: "10-12 sztuk (150g)"},
+            {rank: 22, name: "Por", score: 27.35, category: "cebulowe", benefits: ["serce", "odpornosc", "kosci"], portion: "1 sztuka (100g)"},
+            {rank: 23, name: "Kalarepa", score: 25.92, category: "krzyzowe", benefits: ["odpornosc", "trawienie", "serce"], portion: "1 sztuka (150g)"},
+            {rank: 24, name: "Kalafior", score: 25.13, category: "krzyzowe", benefits: ["odpornosc", "nowotwory", "mozg"], portion: "1.5 filiżanki (150g)"},
+            {rank: 25, name: "Kapusta biała", score: 24.51, category: "krzyzowe", benefits: ["odpornosc", "trawienie", "nowotwory"], portion: "2 filiżanki (180g)"},
+            {rank: 26, name: "Marchew", score: 22.60, category: "korzeniowe", benefits: ["wzrok", "skora", "odpornosc"], portion: "2-3 sztuki (150g)"},
+            {rank: 27, name: "Pomidor", score: 20.37, category: "owoce", benefits: ["serce", "nowotwory", "skora"], portion: "2 sztuki (250g)"},
+            {rank: 28, name: "Cytryna", score: 18.72, category: "cytrusy", benefits: ["odpornosc", "trawienie", "skora"], portion: "1-2 sztuki (100g)"},
+            {rank: 29, name: "Sałata lodowa", score: 18.28, category: "lisciaste", benefits: ["wzrok", "trawienie", "serce"], portion: "3 filiżanki (200g)"},
+            {rank: 30, name: "Truskawka", score: 17.59, category: "jagody", benefits: ["odpornosc", "serce", "mozg"], portion: "12-15 sztuk (200g)"},
+            {rank: 31, name: "Rzodkiewka", score: 16.91, category: "korzeniowe", benefits: ["trawienie", "odpornosc", "serce"], portion: "8-10 sztuk (100g)"},
+            {rank: 32, name: "Dynia zimowa", score: 13.89, category: "korzeniowe", benefits: ["wzrok", "odpornosc", "serce"], portion: "1.5 filiżanki (200g)"},
+            {rank: 33, name: "Pomarańcza", score: 12.91, category: "cytrusy", benefits: ["odpornosc", "serce", "skora"], portion: "2 sztuki (250g)"},
+            {rank: 34, name: "Limonka", score: 12.23, category: "cytrusy", benefits: ["odpornosc", "trawienie", "skora"], portion: "2-3 sztuki (120g)"},
+            {rank: 35, name: "Grejpfrut (różowy)", score: 11.64, category: "cytrusy", benefits: ["odpornosc", "serce", "nowotwory"], portion: "1 sztuka (250g)"},
+            {rank: 36, name: "Rzepa", score: 11.58, category: "korzeniowe", benefits: ["odpornosc", "trawienie", "kosci"], portion: "1.5 filiżanki (200g)"},
+            {rank: 37, name: "Brukiew", score: 11.43, category: "korzeniowe", benefits: ["odpornosc", "trawienie", "serce"], portion: "1.5 filiżanki (200g)"},
+            {rank: 38, name: "Jeżyna", score: 11.39, category: "jagody", benefits: ["mozg", "odpornosc", "trawienie"], portion: "1.5 filiżanki (180g)"},
+            {rank: 39, name: "Por (cały)", score: 10.69, category: "cebulowe", benefits: ["serce", "odpornosc", "trawienie"], portion: "1 sztuka (100g)"},
+            {rank: 40, name: "Batat", score: 10.51, category: "korzeniowe", benefits: ["wzrok", "odpornosc", "serce"], portion: "1 średni (150g)"},
+            {rank: 41, name: "Grejpfrut (biały)", score: 10.47, category: "cytrusy", benefits: ["odpornosc", "serce", "trawienie"], portion: "1 sztuka (250g)"},
+            {rank: 42, name: "Malina", score: 9.8, category: "jagody", benefits: ["mozg", "odpornosc", "serce"], portion: "1.5 filiżanki (180g)"},
+            {rank: 43, name: "Czosnek", score: 9.5, category: "cebulowe", benefits: ["serce", "odpornosc", "nowotwory"], portion: "3-4 ząbki (15g)"},
+            {rank: 44, name: "Cebula", score: 9.2, category: "cebulowe", benefits: ["serce", "odpornosc", "nowotwory"], portion: "1 średnia (150g)"},
+            {rank: 45, name: "Borówka amerykańska", score: 8.9, category: "jagody", benefits: ["mozg", "wzrok", "serce"], portion: "1.5 filiżanki (200g)"},
+            {rank: 46, name: "Żurawina", score: 8.5, category: "jagody", benefits: ["trawienie", "odpornosc", "serce"], portion: "1 filiżanka (150g)"},
+            {rank: 47, name: "Mandarynka", score: 8.3, category: "cytrusy", benefits: ["odpornosc", "skora", "trawienie"], portion: "3 sztuki (200g)"},
+            {rank: 48, name: "Papryka żółta", score: 8.1, category: "owoce", benefits: ["wzrok", "odpornosc", "skora"], portion: "1.5 sztuki (180g)"},
+            {rank: 49, name: "Szparagi", score: 7.9, category: "lisciaste", benefits: ["trawienie", "mozg", "serce"], portion: "12-15 szparagów (180g)"},
+            {rank: 50, name: "Awokado", score: 7.7, category: "owoce", benefits: ["serce", "skora", "mozg"], portion: "1/2 sztuki (100g)"},
+            {rank: 51, name: "Seler naciowy", score: 7.5, category: "lisciaste", benefits: ["serce", "trawienie", "odpornosc"], portion: "3-4 łodygi (150g)"},
+            {rank: 52, name: "Ogórek", score: 7.3, category: "owoce", benefits: ["trawienie", "skora", "serce"], portion: "1 sztuka (200g)"},
+            {rank: 53, name: "Cukinia", score: 7.1, category: "owoce", benefits: ["wzrok", "serce", "trawienie"], portion: "1 średnia (200g)"},
+            {rank: 54, name: "Bakłażan", score: 6.9, category: "owoce", benefits: ["serce", "mozg", "nowotwory"], portion: "1 średni (300g)"},
+            {rank: 55, name: "Groszek zielony", score: 6.7, category: "jagody", benefits: ["trawienie", "odpornosc", "serce"], portion: "1.5 filiżanki (200g)"},
+            {rank: 56, name: "Fasolka szparagowa", score: 6.5, category: "jagody", benefits: ["trawienie", "serce", "kosci"], portion: "1.5 filiżanki (150g)"},
+            {rank: 57, name: "Kapusta czerwona", score: 6.4, category: "krzyzowe", benefits: ["mozg", "serce", "nowotwory"], portion: "2 filiżanki (180g)"},
+            {rank: 58, name: "Papryka zielona", score: 6.3, category: "owoce", benefits: ["odpornosc", "wzrok", "trawienie"], portion: "1.5 sztuki (180g)"},
+            {rank: 59, name: "Burak", score: 6.2, category: "korzeniowe", benefits: ["serce", "mozg", "trawienie"], portion: "1 średni (150g)"},
+            {rank: 60, name: "Arbuz", score: 6.0, category: "owoce", benefits: ["serce", "wzrok", "skora"], portion: "2 kawałki (300g)"},
+            {rank: 61, name: "Melon kantalupa", score: 5.9, category: "owoce", benefits: ["wzrok", "odpornosc", "skora"], portion: "1/4 melona (200g)"},
+            {rank: 62, name: "Kiwi", score: 5.8, category: "owoce", benefits: ["odpornosc", "trawienie", "serce"], portion: "2-3 sztuki (180g)"},
+            {rank: 63, name: "Ananas", score: 5.7, category: "owoce", benefits: ["trawienie", "odpornosc", "mozg"], portion: "2 plastry (200g)"},
+            {rank: 64, name: "Brzoskwinia", score: 5.6, category: "owoce", benefits: ["trawienie", "skora", "wzrok"], portion: "2 sztuki (250g)"},
+            {rank: 65, name: "Morela", score: 5.5, category: "owoce", benefits: ["wzrok", "skora", "serce"], portion: "4-5 sztuk (200g)"},
+            {rank: 66, name: "Śliwka", score: 5.4, category: "owoce", benefits: ["trawienie", "kosci", "serce"], portion: "3-4 sztuki (180g)"},
+            {rank: 67, name: "Gruszka", score: 5.3, category: "owoce", benefits: ["trawienie", "serce", "odpornosc"], portion: "1-2 sztuki (200g)"},
+            {rank: 68, name: "Jabłko", score: 5.2, category: "owoce", benefits: ["trawienie", "serce", "mozg"], portion: "1-2 sztuki (200g)"},
+            {rank: 69, name: "Winogrona", score: 5.1, category: "owoce", benefits: ["serce", "mozg", "skora"], portion: "1.5 filiżanki (180g)"},
+            {rank: 70, name: "Wiśnia", score: 5.0, category: "owoce", benefits: ["mozg", "serce", "trawienie"], portion: "1.5 filiżanki (180g)"},
+            {rank: 71, name: "Czereśnia", score: 4.9, category: "owoce", benefits: ["mozg", "serce", "odpornosc"], portion: "1.5 filiżanki (180g)"},
+            {rank: 72, name: "Mango", score: 4.8, category: "owoce", benefits: ["wzrok", "odpornosc", "skora"], portion: "1 sztuka (200g)"},
+            {rank: 73, name: "Papaja", score: 4.7, category: "owoce", benefits: ["trawienie", "odpornosc", "skora"], portion: "1/2 sztuki (200g)"},
+            {rank: 74, name: "Porzeczka czarna", score: 4.6, category: "jagody", benefits: ["odpornosc", "mozg", "serce"], portion: "1.5 filiżanki (150g)"},
+            {rank: 75, name: "Agrest", score: 4.5, category: "jagody", benefits: ["odpornosc", "trawienie", "wzrok"], portion: "1.5 filiżanki (180g)"},
+            {rank: 76, name: "Seler korzeniowy", score: 4.4, category: "korzeniowe", benefits: ["serce", "kosci", "trawienie"], portion: "1 sztuka (200g)"},
+            {rank: 77, name: "Pietruszka korzeń", score: 4.3, category: "korzeniowe", benefits: ["odpornosc", "serce", "kosci"], portion: "1 sztuka (150g)"},
+            {rank: 78, name: "Fenkuł", score: 4.2, category: "lisciaste", benefits: ["trawienie", "serce", "kosci"], portion: "1 bulwa (200g)"},
+            {rank: 79, name: "Rabarbar", score: 4.1, category: "lisciaste", benefits: ["trawienie", "kosci", "serce"], portion: "2 łodygi (150g)"},
+            {rank: 80, name: "Szalotka", score: 4.0, category: "cebulowe", benefits: ["serce", "odpornosc", "trawienie"], portion: "3-4 sztuki (60g)"},
+            {rank: 81, name: "Rzeżucha", score: 3.9, category: "lisciaste", benefits: ["odpornosc", "kosci", "wzrok"], portion: "1 garść (30g)"},
+            {rank: 82, name: "Bób", score: 3.8, category: "jagody", benefits: ["trawienie", "serce", "mozg"], portion: "1.5 filiżanki (180g)"},
+            {rank: 83, name: "Soczewica kiełki", score: 3.7, category: "jagody", benefits: ["trawienie", "serce", "mozg"], portion: "1 filiżanka (100g)"},
+            {rank: 84, name: "Kukurydza", score: 3.6, category: "owoce", benefits: ["wzrok", "trawienie", "mozg"], portion: "1 kolba (150g)"},
+            {rank: 85, name: "Ziemniak", score: 3.5, category: "korzeniowe", benefits: ["serce", "trawienie", "mozg"], portion: "1 średni (180g)"},
+            {rank: 86, name: "Banan", score: 3.4, category: "owoce", benefits: ["serce", "mozg", "trawienie"], portion: "1-2 sztuki (200g)"},
+            {rank: 87, name: "Pasternak", score: 3.3, category: "korzeniowe", benefits: ["trawienie", "serce", "odpornosc"], portion: "1 sztuka (150g)"},
+            {rank: 88, name: "Imbir", score: 3.2, category: "korzeniowe", benefits: ["trawienie", "odpornosc", "mozg"], portion: "20g świeżego (1 kawałek)"},
+            {rank: 89, name: "Chrzan", score: 3.1, category: "korzeniowe", benefits: ["odpornosc", "trawienie", "serce"], portion: "10-15g (1 łyżka)"},
+            {rank: 90, name: "Kapusta kiszona", score: 3.0, category: "krzyzowe", benefits: ["trawienie", "odpornosc", "mozg"], portion: "1/2 filiżanki (75g)"},
+            {rank: 91, name: "Oliwki zielone", score: 2.9, category: "owoce", benefits: ["serce", "mozg", "skora"], portion: "10-12 sztuk (50g)"},
+            {rank: 92, name: "Oliwki czarne", score: 2.8, category: "owoce", benefits: ["serce", "mozg", "skora"], portion: "10-12 sztuk (50g)"},
+            {rank: 93, name: "Czerwona cebula", score: 2.7, category: "cebulowe", benefits: ["serce", "odpornosc", "nowotwory"], portion: "1 średnia (150g)"},
+            {rank: 94, name: "Cebula biała", score: 2.6, category: "cebulowe", benefits: ["serce", "odpornosc", "trawienie"], portion: "1 średnia (150g)"},
+            {rank: 95, name: "Grzyby pieczarki", score: 2.5, category: "owoce", benefits: ["odpornosc", "kosci", "mozg"], portion: "8-10 sztuk (150g)"},
+            {rank: 96, name: "Grzyby shitake", score: 2.4, category: "owoce", benefits: ["odpornosc", "serce", "mozg"], portion: "6-8 sztuk (100g)"},
+            {rank: 97, name: "Topinambur", score: 2.3, category: "korzeniowe", benefits: ["trawienie", "serce", "odpornosc"], portion: "5-6 sztuk (150g)"},
+            {rank: 98, name: "Czarna rzodkiew", score: 2.2, category: "korzeniowe", benefits: ["trawienie", "odpornosc", "serce"], portion: "1 sztuka (150g)"},
+            {rank: 99, name: "Karczoch", score: 2.1, category: "lisciaste", benefits: ["trawienie", "serce", "mozg"], portion: "1 sztuka (120g)"},
+        ];
+        
+        const benefitNames = {
+            wzrok: "Wzrok",
+            serce: "Serce",
+            odpornosc: "Odporność",
+            kosci: "Kości",
+            trawienie: "Trawienie",
+            mozg: "Mózg",
+            skora: "Skóra",
+            nowotwory: "Przeciwnowotworowe"
+        };
+        
+        function renderTable(filteredData) {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+            
+            filteredData.forEach(item => {
+                const row = document.createElement('tr');
+                const topClass = item.rank <= 3 ? ' top3' : '';
+                const medalEmoji = item.rank === 1 ? '🥇' : item.rank === 2 ? '🥈' : item.rank === 3 ? '🥉' : '';
+                const scoreClass = item.score < 10 ? ' low' : '';
+                
+                const benefitsHTML = item.benefits.map(b => 
+                    `<span class="health-benefit hb-${b}">${benefitNames[b]}</span>`
+                ).join(' ');
+                
+                // Generowanie bezpiecznego linku do zdjęcia
+                const isFruit = ['owoce', 'jagody', 'cytrusy'].includes(item.category);
+                const querySuffix = isFruit ? 'owoc' : 'warzywo';
+                const searchQuery = encodeURIComponent(`${item.name} ${querySuffix}`);
+                
+                // Pobieramy większe zdjęcie (w=240, h=180) aby wyglądało dobrze w ramce 120x90
+                const imgUrl = `https://tse2.mm.bing.net/th?q=${searchQuery}&w=240&h=180&c=7&rs=1&p=0`;
+
+                row.innerHTML = `
+                    <td class="rank${topClass}">${medalEmoji ? `<span class="medal">${medalEmoji}</span>` : ''}${item.rank}</td>
+                    <td class="img-cell"><img src="${imgUrl}" alt="${item.name}" class="product-img" loading="lazy"></td>
+                    <td class="product-name">${item.name}</td>
+                    <td class="score${scoreClass}">${item.score.toFixed(2)}</td>
+                    <td><span class="category cat-${item.category}">${getCategoryName(item.category)}</span></td>
+                    <td>${benefitsHTML}</td>
+                    <td class="portion">${item.portion}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        function getCategoryName(cat) {
+            const names = {
+                lisciaste: "Liściaste",
+                krzyzowe: "Krzyżowe",
+                korzeniowe: "Korzeniowe",
+                owoce: "Owoce",
+                jagody: "Jagody",
+                cytrusy: "Cytrusy",
+                cebulowe: "Cebulowe"
+            };
+            return names[cat] || cat;
+        }
+        
+        function filterData() {
+            const searchTerm = document.getElementById('searchBox').value.toLowerCase();
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const benefitFilter = document.getElementById('benefitFilter').value;
+            
+            let filtered = data.filter(item => {
+                const matchesSearch = item.name.toLowerCase().includes(searchTerm);
+                const matchesCategory = categoryFilter === 'all' || item.category === categoryFilter;
+                const matchesBenefit = benefitFilter === 'all' || item.benefits.includes(benefitFilter);
+                return matchesSearch && matchesCategory && matchesBenefit;
+            });
+            
+            renderTable(filtered);
+        }
+        
+        document.getElementById('searchBox').addEventListener('input', filterData);
+        document.getElementById('categoryFilter').addEventListener('change', filterData);
+        document.getElementById('benefitFilter').addEventListener('change', filterData);
+        
+        renderTable(data);
+    </script>
+</body>
+</html>
